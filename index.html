@@ -952,14 +952,19 @@ body.ovon{overflow:hidden}
 .ov .ovb .obsec{background:rgba(255,255,255,.08);margin-top:8px}
 .obvolta{display:block;margin:12px auto 0;border:0;background:none;color:#b3a8a3;font:13px Inter,sans-serif;cursor:pointer}
 #obOab[hidden]{display:none}
+
+.top .tbtns{display:flex;gap:8px;align-items:center;pointer-events:auto}
+.top .bk.acc{background:transparent;color:var(--ink);border:1.5px solid var(--ink);gap:6px}
+.top .bk.acc:hover{background:var(--ink);color:#fff}
+@media(max-width:420px){.top .logo span small{display:none}.top .bk{padding:0 10px}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="grunge" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -7 0 0 0 6.6" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="c"/><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="9" result="w"/><feDisplacementMap in="c" in2="w" scale="2.5"/></filter></svg>
 
 <div id="land">
-<nav class="rail" aria-label="Menu"><a href="#tour" aria-label="A plataforma por dentro"><svg width="20" height="14" viewBox="0 0 20 14"><path d="M0 1h20M0 7h20M0 13h20" stroke="#141212" stroke-width="2"/></svg></a><a href="#painel" aria-label="Entrar"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#141212" stroke-width="2"><circle cx="9" cy="6" r="4"/><path d="M1.5 17c1-4 4-5.5 7.5-5.5s6.5 1.5 7.5 5.5"/></svg></a></nav>
-<header class="top"><a class="logo" href="#top0"><img src="img/logo.webp" alt=""><span><b>LESS</b><small>DIREITO</small></span></a><nav class="tnav"><a href="#tour">A plataforma</a><a href="#planos">Planos</a><a href="#painel">Entrar</a></nav><a class="bk rd" href="#planos">Quero o meu</a></header>
+<nav class="rail" aria-label="Menu"><a href="#tour" aria-label="A plataforma por dentro"><svg width="20" height="14" viewBox="0 0 20 14"><path d="M0 1h20M0 7h20M0 13h20" stroke="#141212" stroke-width="2"/></svg></a><a href="#entrar" data-login aria-label="Acessar a área de membros"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#141212" stroke-width="2"><circle cx="9" cy="6" r="4"/><path d="M1.5 17c1-4 4-5.5 7.5-5.5s6.5 1.5 7.5 5.5"/></svg></a></nav>
+<header class="top"><a class="logo" href="#top0"><img src="img/logo.webp" alt=""><span><b>LESS</b><small>DIREITO</small></span></a><nav class="tnav"><a href="#tour">A plataforma</a><a href="#planos">Planos</a></nav><div class="tbtns"><a class="bk acc" id="accBtn" href="#entrar" data-login><svg width="14" height="14" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="9" cy="6" r="4"/><path d="M1.5 17c1-4 4-5.5 7.5-5.5s6.5 1.5 7.5 5.5"/></svg><span>Acessar</span></a><a class="bk rd" href="#planos">Quero o meu</a></div></header>
 
 <main id="home">
 <section class="sec hero" id="top0" data-3d>
@@ -2857,7 +2862,8 @@ const pc=$('#v-perfil .pcard');if(pc){pc.querySelector('h3').textContent=logado?
 const rs=$('#reset');if(rs)rs.textContent=logado?'🗑 Apagar meus dados':'↺ Recomeçar a demonstração';
 let box=$('#contaBox');if(!box&&rs){rs.insertAdjacentHTML('beforebegin','<span id="contaBox"></span>');box=$('#contaBox')}
 if(box)box.innerHTML=logado?`<button type="button" data-baixar="Claude_no_Direito.pdf">📘 Baixar o guia em PDF</button>${CONTA.pro||CONTA.turb.includes('C')?'<button type="button" data-baixar="pro/Pack_Atendimento_WhatsApp.pdf">📦 Pack Atendimento e WhatsApp</button><button type="button" data-baixar="pro/Pack_OAB_Concursos.pdf">📦 Pack OAB e Concursos</button>':''}<button type="button" data-sair>⎋ Sair da conta <small>${esc(CONTA.email)}</small></button><span class="syncst" id="syncSt">✓ salvo na sua conta</span>`:'<button type="button" data-login>🔑 Entrar na minha conta</button><button type="button" data-pw>★ Adquirir a plataforma</button>';
-$$('.tnav a[href="#painel"],.tnav a[href="#entrar"]').forEach(a=>{a.textContent=logado?'Minha área':'Entrar';a.setAttribute('href',logado?'#painel':'#entrar');if(!logado)a.setAttribute('data-login','');else a.removeAttribute('data-login')})}
+const ac=$('#accBtn');if(ac){ac.querySelector('span').textContent=logado?'Minha área':'Acessar';ac.setAttribute('href',logado?'#painel':'#entrar');if(logado)ac.removeAttribute('data-login');else ac.setAttribute('data-login','')}}
+addEventListener('pageshow',e=>{if(e.persisted){contaUI();ovFecha()}});
 addEventListener('hashchange',()=>{const h=location.hash;if(h==='#entrar'||h==='#primeiro-acesso'){if(GUEST)login(h==='#primeiro-acesso'?'novo':null);else location.hash='painel'}contaUI()});
 
 /* ---------- visitante: navega por tudo; para usar, aparece o aviso de compra ---------- */
