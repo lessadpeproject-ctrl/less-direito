@@ -1058,8 +1058,8 @@ body.ovon{overflow:hidden}
 <nav class="envbar" id="envbar" aria-label="Ambiente" hidden></nav>
 <!-- ===== INÍCIO ===== -->
 <section id="v-painel" class="view">
-<div class="hdr dsk"><p>Boa noite, <b>Dra. Marina</b></p><button class="s" data-go="processos">⌕ Buscar processo pelo número CNJ</button><button class="ib dib" data-sheet="notif" aria-label="Notificações">🔔<i class="nd"></i></button><button class="cred" data-sheet="creditos" aria-label="Prompts de hoje"><span class="credtx">38/120</span> <i>+</i></button><a class="av" href="#perfil" aria-label="Perfil"></a></div>
-<div class="mobhead"><div class="prof"><a class="ph" href="#perfil" aria-label="Perfil"><div></div></a><h3>Dra. Marina</h3><small id="planTag">OAB/BA · plano Básico</small></div>
+<div class="hdr dsk"><p>Boa noite, <b>Dr. Juan</b></p><button class="s" data-go="processos">⌕ Buscar processo pelo número CNJ</button><button class="ib dib" data-sheet="notif" aria-label="Notificações">🔔<i class="nd"></i></button><button class="cred" data-sheet="creditos" aria-label="Prompts de hoje"><span class="credtx">38/120</span> <i>+</i></button><a class="av" href="#perfil" aria-label="Perfil"></a></div>
+<div class="mobhead"><div class="prof"><a class="ph" href="#perfil" aria-label="Perfil"><div></div></a><h3>Dr. Juan Lessa</h3><small id="planTag">OAB/BA · plano Básico</small></div>
 <div class="mstats"><a href="#pecas"><b><i></i><span class="kPecas">12</span></b><span>Peças</span></a><a href="#perfil"><b><i></i><span class="kPlan">Básico</span></b><span>Plano</span></a><button data-sheet="ritmo"><b><i></i><span class="kDias">35</span></b><span>Dias</span></button></div></div>
 <div id="setup"></div>
 <div class="g1">
@@ -1286,7 +1286,7 @@ body.ovon{overflow:hidden}
 
 <!-- ===== PERFIL ===== -->
 <section id="v-perfil" class="view" hidden>
-<div class="pcard"><div class="av big"></div><div><h3>Dra. Marina Alves</h3><small>OAB/BA · desde out/2026</small></div></div>
+<div class="pcard"><div class="av big"></div><div><h3>Dr. Juan Lessa</h3><small>OAB/BA · desde out/2026</small></div></div>
 <div class="cd" id="claudeCard"></div>
 <a class="cd cxcard" href="#conector"><b>✳ Conector Less no Claude</b><span>Use prazos, modelos e cálculos da Less direto no seu Claude →</span></a>
 <div class="cd plan" id="planCard"></div>
@@ -2020,7 +2020,7 @@ $$('[data-bf]').forEach(i=>i.oninput=()=>{vals[i.dataset.bf]=i.value.trim();up()
 $('#bSearch').addEventListener('input',e=>{BQ=e.target.value.toLowerCase();renderBib()});
 window.addEventListener('hashchange',()=>{if(!$('#sheet').hidden)try{closeSheet()}catch(e){}});
 /* ---------- Dados do escritório: preenchem os modelos sozinhos ---------- */
-const ESC0={adv:'Dra. Marina Alves',oab:'12.345',uf:'BA',cidade:'Salvador',esc:'Alves Advocacia',tel:'(71) 99999-0000',email:'contato@alvesadv.com.br',pix:'contato@alvesadv.com.br'};
+const ESC0={adv:'Dr. Juan Lessa',oab:'54.321',uf:'BA',cidade:'Salvador',esc:'Less Direito',tel:'(71) 99999-9999',email:'lessdireitobr@gmail.com',pix:'lessdireitobr@gmail.com'};
 const ESCV={adv:'[SEU NOME]',oab:'[Nº OAB]',uf:'[UF]',cidade:'[CIDADE]',esc:'[ESCRITÓRIO]',tel:'[TELEFONE]',email:'[E-MAIL]',pix:'[CHAVE PIX]'};
 const ESC=()=>{const r=Object.assign({},GUEST?ESC0:ESCV);for(const[k,v]of Object.entries(ST.esc||{}))if(v)r[k]=v;return r};
 let BFILL=true;
@@ -2714,7 +2714,7 @@ const CHECKOUT={'':'https://pay.wiapy.com/ALZtBSvMPT',A:'https://pay.wiapy.com/6
 function ckUrl(k){const u=CHECKOUT[k]||CHECKOUT[''];const q=location.search.replace(/^\?/,'');return q?u+(u.includes('?')?'&':'?')+q:u}
 function ckIr(k,valor){try{if(window.fbq)fbq('track','InitiateCheckout',{value:valor,currency:'BRL'})}catch(e){}location.href=ckUrl(k)}
 let SB=null;
-function NOME(){return GUEST?'Dra. Marina':((ST.esc&&ST.esc.adv)||(CONTA&&CONTA.nome?CONTA.nome.split(/\s+/)[0]:''))}
+function NOME(){return GUEST?'Dr. Juan':((ST.esc&&ST.esc.adv)||(CONTA&&CONTA.nome?CONTA.nome.split(/\s+/)[0]:''))}
 const BASE=JSON.parse(JSON.stringify(ST));
 function ZERO(){const z=JSON.parse(JSON.stringify(BASE));
 ['aud','rotina','cxUrl','cxOn','lastDjen','setupHide','onb','reward'].forEach(k=>delete z[k]);
@@ -2858,7 +2858,7 @@ toast('Tudo pronto, '+nome.split(' ')[0]+'!')});
 /* ---------- partes da tela que mudam entre visitante e comprador ---------- */
 function contaUI(){const logado=!GUEST;
 if(contaUI.ult!==logado){contaUI.ult=logado;const ec=$('#escCard');if(ec)ec.remove();if(typeof mountEsc==='function'&&!$('#v-perfil').hidden)mountEsc()}
-const pc=$('#v-perfil .pcard');if(pc){pc.querySelector('h3').textContent=logado?((ST.esc&&ST.esc.adv)||CONTA.nome||CONTA.email):'Dra. Marina Alves';pc.querySelector('small').textContent=logado?CONTA.email+' · plano '+(CONTA.pro?'PRO':'Básico'+(CONTA.turb.length?' + '+CONTA.turb.length+' turbina(s)':'')):'OAB/BA · desde out/2026'}$('#demoBar').hidden=logado||!document.body.classList.contains('inapp');
+const pc=$('#v-perfil .pcard');if(pc){pc.querySelector('h3').textContent=logado?((ST.esc&&ST.esc.adv)||CONTA.nome||CONTA.email):'Dr. Juan Lessa';pc.querySelector('small').textContent=logado?CONTA.email+' · plano '+(CONTA.pro?'PRO':'Básico'+(CONTA.turb.length?' + '+CONTA.turb.length+' turbina(s)':'')):'OAB/BA · desde out/2026'}$('#demoBar').hidden=logado||!document.body.classList.contains('inapp');
 const rs=$('#reset');if(rs)rs.textContent=logado?'🗑 Apagar meus dados':'↺ Recomeçar a demonstração';
 let box=$('#contaBox');if(!box&&rs){rs.insertAdjacentHTML('beforebegin','<span id="contaBox"></span>');box=$('#contaBox')}
 if(box)box.innerHTML=logado?`<button type="button" data-baixar="Claude_no_Direito.pdf">📘 Baixar o guia em PDF</button>${CONTA.pro||CONTA.turb.includes('C')?'<button type="button" data-baixar="pro/Pack_Atendimento_WhatsApp.pdf">📦 Pack Atendimento e WhatsApp</button><button type="button" data-baixar="pro/Pack_OAB_Concursos.pdf">📦 Pack OAB e Concursos</button>':''}<button type="button" data-sair>⎋ Sair da conta <small>${esc(CONTA.email)}</small></button><span class="syncst" id="syncSt">✓ salvo na sua conta</span>`:'<button type="button" data-login>🔑 Entrar na minha conta</button><button type="button" data-pw>★ Adquirir a plataforma</button>';
