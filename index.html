@@ -2838,7 +2838,7 @@ $$('[data-bump],#bAll').forEach(c=>c.addEventListener('change',()=>setTimeout(la
 $$('.plano.pro .bk').forEach(b=>{b.setAttribute('href',ckUrl('ABC'));b.dataset.ckk='ABC';b.dataset.ckv='55.9'});
 
 /* ---------- ao abrir: já logado? ---------- */
-contaUI();addEventListener('hashchange',()=>setTimeout(contaUI,0));
+contaUI();setTimeout(contaUI,60);addEventListener('hashchange',()=>setTimeout(contaUI,0));
 (async()=>{const s0=localStorage.getItem('ld-auth');if(!s0){if(location.hash==='#entrar')login();return}
 await sbInit();if(!SB)return;const {data:{session}}=await SB.auth.getSession();
 if(session){const err=await entrar(session);if(err)toast(err)}else if(location.hash==='#entrar')login()})();
