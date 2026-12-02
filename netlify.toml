@@ -1,10 +1,18 @@
 [build]
   publish = "."
 
+# a área antiga (/app) agora é a plataforma nova, na página inicial
 [[redirects]]
   from = "/app"
-  to = "/app/"
-  status = 301
+  to = "/#entrar"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/app/"
+  to = "/#entrar"
+  status = 302
+  force = true
 
 [[headers]]
   for = "/*"

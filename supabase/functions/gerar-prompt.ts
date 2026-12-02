@@ -2,7 +2,7 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { admin, cors, json } from "./_shared.ts";
 
 // Gerador universal: transforma o pedido do usuário em um prompt completo usando o Gemini.
-const LIMITE_COMPLETO = 40, LIMITE_PRO = 100;
+const LIMITE_BASICO = 20, LIMITE_COMPLETO = 40, LIMITE_PRO = 100;
 
 const SISTEMA = `Você é um engenheiro de prompts especializado em trabalho jurídico no Brasil.
 Sua tarefa é ESCREVER UM PROMPT (não executar a tarefa) que o usuário vai colar no Claude.
@@ -24,14 +24,16 @@ Deno.serve(async (req) => {
   const user = u?.user;
   if (!user?.email) return json({ erro: "Faça login novamente." }, 401);
 
-  const { data: c } = await sb.from("compradores").select("status, plano, turbinas").eq("email", user.email.toLowerCase()).maybeSingle();
+  const { data: c } = await sb.from("compradores").select("status, plano, turbinas, produto").eq("email", user.email.toLowerCase()).maybeSingle();
   if (!c || c.status !== "ativo") return json({ erro: "Seu acesso não está ativo." }, 403);
-  const LIMITE_DIA = (c.plano === "pro" || (Array.isArray(c.turbinas) && c.turbinas.includes("A"))) ? LIMITE_PRO : LIMITE_COMPLETO;
+  // PRO ou turbina A: 100/dia. Plano Básico (Wiapy): 20/dia. Compradores antigos (Completo, Kiwify): 40/dia.
+  const comIA = c.plano === "pro" || (Array.isArray(c.turbinas) && c.turbinas.includes("A"));
+  const LIMITE_DIA = comIA ? LIMITE_PRO : (/b[áa]sico/i.test(String(c.produto ?? "")) ? LIMITE_BASICO : LIMITE_COMPLETO);
 
   const desde = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
   const { count } = await sb.from("uso_gerador").select("id", { count: "exact", head: true })
     .eq("user_id", user.id).gte("criado_em", desde);
-  if ((count ?? 0) >= LIMITE_DIA) return json({ erro: `Limite de ${LIMITE_DIA} prompts por dia atingido. Volte amanhã.`, codigo: "limite" }, 429);
+  if ((count ?? 0) >= LIMITE_DIA) return json({ erro: `Limite de ${LIMITE_DIA} prompts por dia atingido. Volte amanhã.`, codigo: "limite", limite: LIMITE_DIA }, 429);
 
   // Várias chaves: GEMINI_API_KEY, GEMINI_API_KEY_2, GEMINI_API_KEY_3... Se uma estourar o limite, usa a próxima.
   const chaves = ["", "_2", "_3", "_4", "_5", "_6", "_7"].map((s) => Deno.env.get("GEMINI_API_KEY" + s)).filter((k): k is string => !!k);
@@ -96,5 +98,5 @@ DETALHES EXTRAS: ${String(e.detalhes ?? "").slice(0, 2000) || "nenhum"}`;
   if (!texto) return json({ erro: "O Gemini não devolveu texto. Tente reformular o pedido.", codigo: "vazio" }, 502);
 
   await sb.from("uso_gerador").insert({ user_id: user.id });
-  return json({ prompt: texto, restantes: LIMITE_DIA - (count ?? 0) - 1 });
+  return json({ prompt: texto, restantes: LIMITE_DIA - (count ?? 0) - 1, limite: LIMITE_DIA });
 });
