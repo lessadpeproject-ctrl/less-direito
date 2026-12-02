@@ -191,6 +191,18 @@ footer a:hover{color:var(--text)}
   .ethics img{display:none}
   .chapters figcaption{font-size:11.5px;padding:8px}
 }
+
+.plan{display:grid;grid-template-columns:1.25fr 1fr;gap:0;border:1px solid #2a2a2a;border-radius:18px;overflow:hidden;margin-top:28px;background:#101010}
+.plan-l{padding:34px}.plan-r{padding:34px;background:linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),url(/img/skills.webp) center 30%/cover;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.plan .base ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}.plan .base li span{display:block;font-weight:600}.plan small{display:block;font-weight:400;opacity:.7;font-size:.85em;margin-top:2px}
+.turbo{display:flex;align-items:center;gap:14px;padding:16px 18px;margin-top:12px;border:1px solid #2f2f2f;border-radius:12px;cursor:pointer;transition:.15s;background:#151515}
+.turbo:hover{border-color:var(--red-hi)}.turbo input{position:absolute;opacity:0}.turbo .chk{width:22px;height:22px;border:2px solid #666;border-radius:6px;flex:none;display:grid;place-items:center}
+.turbo input:checked+.chk{background:var(--red);border-color:var(--red)}.turbo input:checked+.chk::after{content:"✓";color:#fff;font-size:14px;font-weight:700}
+.turbo:has(input:checked){border-color:var(--red);background:#1b1010}.turbo input:focus-visible+.chk{outline:2px solid var(--red-hi);outline-offset:3px}
+.turbo .tx{flex:1}.turbo .tx b{display:block}.turbo em{font-style:normal;font-weight:700;color:var(--red-hi);white-space:nowrap}
+.plan .price small{font-size:14px;line-height:1.4;font-weight:400;opacity:.75;margin-top:8px}
+.pro-tag{color:#ffd36b;font-weight:600;margin:0}
+@media(max-width:820px){.plan{grid-template-columns:1fr}.plan-l,.plan-r{padding:24px}}
 </style>
 <script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
 <script>window.pixelId = "6adce476ec5c1438ac309dd5";</script>
@@ -268,7 +280,7 @@ footer a:hover{color:var(--text)}
       <div class="reveal"><b><span>+</span> petições iniciais</b>Prompts-mestre com diagnóstico, estratégia e checagem.</div>
       <div class="reveal"><b><span>+</span> projetos temáticos</b>Plano de estudo em 4 semanas, como BPC/LOAS.</div>
     </div>
-    <div class="cta-row reveal"><a class="btn primary" href="#oferta">Quero ter acesso</a><span>Guia + plataforma por R$ 25,90 · 7 dias de garantia</span></div>
+    <div class="cta-row reveal"><a class="btn primary" href="#oferta">Quero ter acesso</a><span>Guia + plataforma a partir de R$ 37,90 · 7 dias de garantia</span></div>
   </section>
 
   <section class="wrap" id="plataforma">
@@ -308,7 +320,7 @@ footer a:hover{color:var(--text)}
       <div class="reveal"><i>07</i><b>Ficha de atendimento</b><p>Transforma o relato do cliente em ficha e checklist.</p></div>
       <div class="reveal"><i>08</i><b>Palestra e aula jurídica</b><p>Roteiro, slides e material de apoio em minutos.</p></div>
     </div>
-    <div class="cta-row reveal"><a class="btn primary" href="#oferta">Quero o kit de skills</a><span>Já vem no plano Completo · R$ 25,90</span></div>
+    <div class="cta-row reveal"><a class="btn primary" href="#oferta">Quero o kit de skills</a><span>Já vem no plano Básico · a partir de R$ 37,90</span></div>
   </section>
 
   <section class="wrap">
@@ -332,49 +344,39 @@ footer a:hover{color:var(--text)}
     <p class="kicker reveal">como funciona</p>
     <h2 class="big reveal">da compra ao primeiro prompt <em>em minutos.</em></h2>
     <div class="steps">
-      <div class="reveal"><b>Garanta o acesso</b><p>Pagamento por Pix ou cartão na Kiwify, plataforma segura de pagamentos.</p></div>
+      <div class="reveal"><b>Garanta o acesso</b><p>Pagamento por Pix, cartão ou boleto na Wiapy, plataforma segura de pagamentos.</p></div>
       <div class="reveal"><b>Crie sua senha</b><p>Entre em <a href="/app/">Área do aluno</a>, clique em "Primeiro acesso" e use o mesmo e-mail e CPF da compra.</p></div>
       <div class="reveal"><b>Use no seu dia a dia</b><p>Baixe o guia em PDF, gere seus prompts e instale as skills no Claude.</p></div>
     </div>
   </section>
 
   <section class="wrap" id="oferta">
-    <div class="offer reveal">
-      <div class="l">
-        <p class="kicker">tudo o que você recebe</p>
-        <h2 class="big" style="font-size:clamp(34px,4.6vw,54px)">guia + <em>plataforma</em></h2>
-        <ul>
-          <li><span>Guia "Claude no Direito" em PDF<small>77 páginas, 8 capítulos e 4 anexos, com Claude no Chrome</small></span></li>
-          <li><span>Gerador universal de prompts com IA<small>para qualquer tarefa jurídica</small></span></li>
-          <li><span>Prompts-mestre de petição inicial<small>184 ações em 9 áreas do Direito</small></span></li>
-          <li><span>Projetos de estudo por tema<small>BPC/LOAS, direitos fundamentais, crimes e o tema que quiser</small></span></li>
-          <li><span>Kit de 8 skills personalizáveis<small>editor com download pronto em .zip</small></span></li>
-        </ul>
+    <p class="kicker reveal">monte o seu plano</p>
+    <h2 class="big reveal">comece no básico e <em>turbine</em> o que precisar.</h2>
+    <p class="sub reveal">Pagamento único, acesso vitalício. Marque as turbinas que fazem sentido para o seu escritório: o valor soma na hora e você vai direto para o checkout com o preço certo.</p>
+    <div class="plan reveal" id="plano">
+      <div class="plan-l">
+        <div class="base">
+          <p class="kicker">plano básico · incluso</p>
+          <ul>
+            <li><span>Guia "Claude no Direito" em PDF<small>77 páginas, 8 capítulos e 4 anexos</small></span></li>
+            <li><span>Gerador com IA: 20 prompts por dia<small>petição no seu modelo e o Assistente com o Claude</small></span></li>
+            <li><span>Prompts-mestre de petição inicial<small>184 ações em 9 áreas do Direito</small></span></li>
+            <li><span>Kit de 8 skills personalizáveis<small>editor com download pronto em .zip</small></span></li>
+          </ul>
+        </div>
+        <p class="kicker" style="margin-top:26px">turbinas · marque o que quiser</p>
+        <label class="turbo"><input type="checkbox" data-k="A" data-v="8"><span class="chk"></span><span class="tx"><b>Mais prompts para o seu dia a dia</b><small>100 prompts com IA por dia, em vez de 20</small></span><em>+ R$ 8</em></label>
+        <label class="turbo"><input type="checkbox" data-k="B" data-v="6"><span class="chk"></span><span class="tx"><b>Cálculos do seu escritório</b><small>cálculos com índices oficiais e PJe-Calc sem sofrimento</small></span><em>+ R$ 6</em></label>
+        <label class="turbo"><input type="checkbox" data-k="C" data-v="4"><span class="chk"></span><span class="tx"><b>O processo inteiro no seu escritório</b><small>23 peças e recursos, 12 skills extras e packs de atendimento e OAB</small></span><em>+ R$ 4</em></label>
       </div>
-      <div class="r">
-        <div class="price" id="preco">acesso completo<small id="precoNota">Pagamento único. Pix ou cartão.</small></div>
-        <a class="btn primary" id="ctaCompra" href="#oferta" target="_blank" rel="noopener">Quero ter acesso</a>
-        <p class="pay">Pagamento processado pela Kiwify. Depois da compra, volte aqui e crie sua senha em "Primeiro acesso".</p>
-        <div class="guarantee"><div class="seal">7</div><div><b>7 dias de garantia</b>Se não for para você, peça o reembolso dentro de 7 dias pela própria Kiwify.</div></div>
-      </div>
-    </div>
-    <div class="offer pro reveal" style="margin-top:22px">
-      <div class="l">
-        <p class="kicker">plano pro · tudo do completo, mais</p>
-        <h2 class="big" style="font-size:clamp(34px,4.6vw,54px)">o processo <em>inteiro</em></h2>
-        <ul>
-          <li><span>Peças e recursos<small>23 prompts-mestre: contestação, réplica, embargos, apelação, agravos, recurso inominado, RO, REsp, RE e mais</small></span></li>
-          <li><span>Kit Escritório Digital<small>12 skills extras: prazos, honorários, procuração, notificação, parecer, audiência e outras</small></span></li>
-          <li><span>Pack Atendimento e WhatsApp<small>40 mensagens prontas para clientes</small></span></li>
-          <li><span>Pack OAB e Concursos<small>projetos de estudo para 1ª e 2ª fase e concursos</small></span></li>
-          <li><span>Gerador com IA em dobro<small>100 prompts por dia</small></span></li>
-        </ul>
-      </div>
-      <div class="r">
-        <div class="price">R$ 59,90<small>Pagamento único. Pix, cartão ou boleto.</small></div>
-        <a class="btn primary" href="https://pay.kiwify.com.br/gPIxymc" target="_blank" rel="noopener">Quero o PRO</a>
-        <p class="pay">Já comprou o Completo? Entre na plataforma e use o botão de upgrade para pagar só a diferença.</p>
-        <div class="guarantee"><div class="seal">7</div><div><b>7 dias de garantia</b>Mesma garantia do plano Completo.</div></div>
+      <div class="plan-r">
+        <p class="kicker" id="planoNome">plano básico</p>
+        <div class="price" id="planoPreco">R$ 37,90<small>Pagamento único. Pix, cartão ou boleto.</small></div>
+        <p class="pro-tag" id="proTag" hidden>Com as 3 turbinas você leva o plano PRO completo.</p>
+        <a class="btn primary" id="ctaCompra" href="#oferta" rel="noopener">Quero o plano básico</a>
+        <p class="pay">Pagamento processado pela Wiapy. Depois da compra, volte aqui e crie sua senha em "Primeiro acesso" com o mesmo e-mail.</p>
+        <div class="guarantee"><div class="seal">7</div><div><b>7 dias de garantia</b>Se não for para você, peça o reembolso dentro de 7 dias.</div></div>
       </div>
     </div>
   </section>
@@ -406,25 +408,42 @@ footer a:hover{color:var(--text)}
 </footer>
 
 <script>
-/* ===== Configuração de venda: preencha quando o produto estiver criado na Kiwify ===== */
-const CHECKOUT_URL = "https://pay.kiwify.com.br/v4C4MBq";
-const PRECO = "R$ 25,90";
-const PRECO_NOTA = "Pagamento único. Pix, cartão ou boleto.";
-/* ===================================================================================== */
+/* ===== Links de checkout (Wiapy), um por combinação de turbinas ===== */
+const BASE = 37.90;
+const CHECKOUT = {
+  "":    "https://pay.wiapy.com/ALZtBSvMPT",
+  "A":   "https://pay.wiapy.com/6aAIbvdiDK",
+  "B":   "https://pay.wiapy.com/PPzheaozcv",
+  "C":   "https://pay.wiapy.com/4dREcgjyxc",
+  "AB":  "https://pay.wiapy.com/vT6sT5tlgy",
+  "AC":  "https://pay.wiapy.com/6EmEMUpsd7w",
+  "BC":  "https://pay.wiapy.com/jq03Ts_MMn",
+  "ABC": "https://pay.wiapy.com/_Tc68p-G0U"
+};
+/* ================================================================== */
 (function(){
   document.getElementById('ano').textContent = new Date().getFullYear();
   const cta = document.getElementById('ctaCompra');
-  if (CHECKOUT_URL) {
-    cta.href = CHECKOUT_URL;
-  } else {
-    cta.textContent = 'Vendas abrem em breve';
-    cta.setAttribute('aria-disabled','true'); cta.removeAttribute('target');
+  const brl = n => 'R$ ' + n.toFixed(2).replace('.', ',');
+  const boxes = [...document.querySelectorAll('#plano .turbo input')];
+  // mantém UTMs e demais parâmetros de campanha da visita até o checkout
+  const trk = () => { const p = new URLSearchParams(location.search); return p.toString(); };
+  function atualiza(){
+    const k = boxes.filter(b => b.checked).map(b => b.dataset.k).sort().join('');
+    const total = BASE + boxes.filter(b => b.checked).reduce((t, b) => t + Number(b.dataset.v), 0);
+    const pro = k === 'ABC';
+    document.getElementById('planoPreco').firstChild.textContent = brl(total);
+    document.getElementById('planoNome').textContent = pro ? 'plano pro' : (k ? 'plano básico + turbinas' : 'plano básico');
+    document.getElementById('proTag').hidden = !pro;
+    const url = CHECKOUT[k];
+    const q = trk();
+    cta.href = url + (q ? (url.includes('?') ? '&' : '?') + q : '');
+    cta.textContent = pro ? 'Quero o PRO por ' + brl(total) : 'Quero por ' + brl(total);
+    cta.dataset.combo = k || 'basico'; cta.dataset.valor = total.toFixed(2);
   }
-  if (PRECO) {
-    const p = document.getElementById('preco');
-    p.firstChild.textContent = PRECO;
-  }
-  if (PRECO_NOTA) document.getElementById('precoNota').textContent = PRECO_NOTA;
+  boxes.forEach(b => b.addEventListener('change', atualiza));
+  atualiza();
+  cta.addEventListener('click', () => { try { window.fbq && fbq('track', 'InitiateCheckout', {value: Number(cta.dataset.valor), currency: 'BRL'}); } catch(e){} });
 
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
