@@ -24,9 +24,9 @@ Deno.serve(async (req) => {
   const user = u?.user;
   if (!user?.email) return json({ erro: "Faça login novamente." }, 401);
 
-  const { data: c } = await sb.from("compradores").select("status, plano").eq("email", user.email.toLowerCase()).maybeSingle();
+  const { data: c } = await sb.from("compradores").select("status, plano, turbinas").eq("email", user.email.toLowerCase()).maybeSingle();
   if (!c || c.status !== "ativo") return json({ erro: "Seu acesso não está ativo." }, 403);
-  const LIMITE_DIA = c.plano === "pro" ? LIMITE_PRO : LIMITE_COMPLETO;
+  const LIMITE_DIA = (c.plano === "pro" || (Array.isArray(c.turbinas) && c.turbinas.includes("A"))) ? LIMITE_PRO : LIMITE_COMPLETO;
 
   const desde = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
   const { count } = await sb.from("uso_gerador").select("id", { count: "exact", head: true })
@@ -34,7 +34,10 @@ Deno.serve(async (req) => {
   if ((count ?? 0) >= LIMITE_DIA) return json({ erro: `Limite de ${LIMITE_DIA} prompts por dia atingido. Volte amanhã.`, codigo: "limite" }, 429);
 
   // Várias chaves: GEMINI_API_KEY, GEMINI_API_KEY_2, GEMINI_API_KEY_3... Se uma estourar o limite, usa a próxima.
-  const chaves = ["", "_2", "_3", "_4", "_5"].map((s) => Deno.env.get("GEMINI_API_KEY" + s)).filter((k): k is string => !!k);
+  const chaves = ["", "_2", "_3", "_4", "_5", "_6", "_7"].map((s) => Deno.env.get("GEMINI_API_KEY" + s)).filter((k): k is string => !!k);
+  // a chave que começa muda a cada minuto, para distribuir o uso
+  const ini = chaves.length ? Math.floor(Date.now() / 60000) % chaves.length : 0;
+  chaves.push(...chaves.splice(0, ini));
   if (!chaves.length) return json({ erro: "Gerador com IA ainda não configurado.", codigo: "sem_chave" }, 503);
 
   let e: Record<string, unknown> = {};
@@ -52,7 +55,7 @@ DETALHES EXTRAS: ${String(e.detalhes ?? "").slice(0, 2000) || "nenhum"}`;
 
   // Modelos em ordem de preferência (rápido primeiro). Se um estiver sobrecarregado, tenta o próximo.
   const preferido = Deno.env.get("GEMINI_MODEL");
-  const modelos = [...new Set([...(preferido ? [preferido] : []), "gemini-2.5-flash", "gemini-flash-lite-latest", "gemini-flash-latest"])];
+  const modelos = [...new Set([...(preferido ? [preferido] : []), "gemini-flash-lite-latest", "gemini-flash-latest", "gemini-2.5-flash"])];
   const corpoPara = (modelo: string) => JSON.stringify({
     systemInstruction: { parts: [{ text: SISTEMA }] },
     contents: [{ role: "user", parts: [{ text: pedido }] }],
