@@ -943,6 +943,15 @@ body.ovon{overflow:hidden}
 #contaBox{display:contents}
 .syncst{display:block;padding:8px 14px;font-size:12px;color:#7fcf9a}.syncst.err{color:#ff8a7a}
 @media(max-width:760px){.pwg{grid-template-columns:1fr}.ovb{padding:24px 18px 18px}.demobar{left:10px;right:10px;bottom:76px;justify-content:space-between}.demobar span{font-size:12px}}
+
+.obdots{display:flex;gap:6px;margin-bottom:14px}.obdots i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.1)}.obdots i.on{background:#e3262e}
+.oblab{display:block;font-size:12.5px;color:#b3a8a3;margin-bottom:10px}.oblab .in{margin-top:4px;min-height:44px;width:100%;border-radius:10px;border:1px solid #2f2424;background:rgba(0,0,0,.35);color:#fff;padding:8px 12px;font:16px Inter,sans-serif}
+.obrow{display:grid;grid-template-columns:1fr 110px;gap:10px}
+.obopt{display:flex;gap:8px;margin-bottom:14px}.obopt button{flex:1;min-height:42px;border-radius:10px;border:1px solid #2f2424;background:rgba(255,255,255,.04);color:#d8cfca;font:600 13px Poppins,sans-serif;cursor:pointer}.obopt button.on{border-color:#e3262e;background:rgba(227,38,46,.15);color:#fff}
+.obck{display:flex;gap:8px;align-items:center;font-size:13.5px;color:#d8cfca;margin:2px 0 8px}
+.ov .ovb .obsec{background:rgba(255,255,255,.08);margin-top:8px}
+.obvolta{display:block;margin:12px auto 0;border:0;background:none;color:#b3a8a3;font:13px Inter,sans-serif;cursor:pointer}
+#obOab[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -998,13 +1007,13 @@ body.ovon{overflow:hidden}
 
 <section class="sec" id="planos" data-3d><div class="ptop"><div class="coin3" aria-hidden="true"><div class="coinf a"><img src="img/logo.webp" alt=""></div><div class="coinf b"><b>PRO</b></div></div><span class="script">os dois vêm com a plataforma</span><h2 class="giant">escolha o seu</h2></div>
 <div class="planos">
-<div class="plano" id="pBas"><span class="tag">plano básico</span><p class="price"><s>R$ 179,00</s><span id="basPrice">R$ 37,90</span></p><small>Guia + plataforma · pagamento único</small><ul><li>Guia em PDF: 77 páginas, 8 capítulos</li><li>Plataforma com <b>geração por IA</b>: assistente e petição no seu modelo</li><li>20 prompts com IA por dia</li><li>184 petições iniciais em 9 áreas</li><li>Prazos pela OAB, processos e clientes</li><li>Verificador de citações</li><li>Kit de 8 skills + gerador de skill do seu PDF</li><li>Conector Less no seu Claude</li><li><b>2 testes</b> dos cálculos oficiais e PJe-Calc</li></ul>
+<div class="plano" id="pBas"><span class="tag">plano básico</span><p class="price"><s>R$ 179,00</s><span id="basPrice">R$ 37,90</span></p><small>Guia + plataforma · pagamento único</small><ul><li>Guia em PDF: 77 páginas, 8 capítulos</li><li>Plataforma com <b>geração por IA</b>: assistente e petição no seu modelo</li><li>120 prompts com IA por dia</li><li>184 petições iniciais em 9 áreas</li><li>Prazos pela OAB, processos e clientes</li><li>Verificador de citações</li><li>Kit de 8 skills + gerador de skill do seu PDF</li><li>Conector Less no seu Claude</li><li><b>2 testes</b> dos cálculos oficiais e PJe-Calc</li></ul>
 
 <a class="bk" id="basBtn" href="#painel">Quero o básico</a><p class="pn">Testou e gostou? Dentro da plataforma você faz o upgrade pagando só a diferença.</p></div>
-<div class="plano pro"><span class="tag">pro · mais vendido</span><span class="diff">só + R$ 18,00</span><p class="price"><s>R$ 379,00</s>R$ 55,90</p><small>Tudo do Básico, mais o processo inteiro</small><ul><li><b>100 prompts com IA por dia</b> (5x o Básico)</li><li><b>Cálculos oficiais</b> (IPCA, Selic) e PJe-Calc</li><li>23 peças e recursos: contestação a REsp</li><li>12 skills extras + packs de atendimento e OAB</li><li>Tudo do Básico: assistente, modelos salvos, prazos pela OAB</li></ul><a class="bk rd" href="#painel">Quero o PRO</a></div>
+<div class="plano pro"><span class="tag">pro · mais vendido</span><span class="diff">só + R$ 18,00</span><p class="price"><s>R$ 379,00</s>R$ 55,90</p><small>Tudo do Básico, mais o processo inteiro</small><ul><li><b>500 prompts com IA por dia</b> (mais de 4x o Básico)</li><li><b>Cálculos oficiais</b> (IPCA, Selic) e PJe-Calc</li><li>23 peças e recursos: contestação a REsp</li><li>12 skills extras + packs de atendimento e OAB</li><li>Tudo do Básico: assistente, modelos salvos, prazos pela OAB</li></ul><a class="bk rd" href="#painel">Quero o PRO</a></div>
 </div><div class="bump" id="bump"><p class="bt"><b>Turbine o Plano Básico.</b> Cada chave soma ao valor; as três juntas viram o <b>PRO</b> por só + R$ 18,00.</p>
 <label class="sw all"><input type="checkbox" id="bAll"><span></span><div><b>Quero os três</b> e virar Plano PRO</div><em>+ R$ 18,00</em></label>
-<label class="sw"><input type="checkbox" data-bump data-v="8"><span></span><div>100 prompts com IA por dia (em vez de 20)</div><em>+ R$ 8,00</em></label>
+<label class="sw"><input type="checkbox" data-bump data-v="8"><span></span><div>500 prompts com IA por dia (em vez de 120)</div><em>+ R$ 8,00</em></label>
 <label class="sw"><input type="checkbox" data-bump data-v="6"><span></span><div>Cálculos oficiais e PJe-Calc</div><em>+ R$ 6,00</em></label>
 <label class="sw"><input type="checkbox" data-bump data-v="4"><span></span><div>23 peças e recursos + 12 skills extras</div><em>+ R$ 4,00</em></label>
 <div class="btot"><div><small id="bLbl">Plano Básico</small><b id="bTot">R$ 37,90</b></div><a class="bk rd" id="bBtn" href="#painel">Quero este</a></div>
@@ -1012,7 +1021,7 @@ body.ovon{overflow:hidden}
 
 <section class="sec faq"><h2 class="cond">perguntas</h2>
 <details><summary>Preciso saber usar IA?</summary><p>Não. O guia começa da criação da conta, e a plataforma já entrega o prompt, a peça ou o cálculo prontos.</p></details>
-<details><summary>Qual a diferença entre o Básico e o PRO?</summary><p>Os dois vêm com o guia e a plataforma, e os dois geram com IA: assistente, petição no seu modelo e prompts melhorados. O Básico tem 20 prompts com IA por dia; o PRO tem 100, mais os cálculos oficiais, o PJe-Calc, 23 peças e recursos e 12 skills extras. No Básico você testa os cálculos 2 vezes e, se gostar, paga só a diferença.</p></details>
+<details><summary>Qual a diferença entre o Básico e o PRO?</summary><p>Os dois vêm com o guia e a plataforma, e os dois geram com IA: assistente, petição no seu modelo e prompts melhorados. O Básico tem 120 prompts com IA por dia; o PRO tem 500, mais os cálculos oficiais, o PJe-Calc, 23 peças e recursos e 12 skills extras. No Básico você testa os cálculos 2 vezes e, se gostar, paga só a diferença.</p></details>
 <details><summary>O que é o conector Less no Claude?</summary><p>Você cola uma URL pessoal nos Conectores do seu Claude e pede direto lá: “quais prazos vencem esta semana?”, “faz a inicial no meu modelo”. O Claude usa a sua assinatura e as ferramentas da Less, e pede confirmação antes de gravar.</p></details>
 <details><summary>Posso usar o meu modelo de petição?</summary><p>Sim. Envie o .docx: a plataforma lê a estrutura e o Claude escreve a nova peça no mesmo padrão.</p></details>
 <details><summary>Os cálculos substituem o PJe-Calc?</summary><p>Não. São estimativas para conferência, com índices oficiais e o roteiro de preenchimento do PJe-Calc.</p></details>
@@ -1039,18 +1048,18 @@ body.ovon{overflow:hidden}
 <a href="#" data-r="site"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Site</span></a>
 </nav>
 <div class="pane" id="pane">
-<header class="appbar"><button class="ib burger" id="burger" aria-label="Abrir menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><b id="abT">Início</b><span class="sp"></span><button class="ib" data-search aria-label="Buscar">⌕</button><button class="ib" data-sheet="notif" aria-label="Notificações">🔔<i class="nd"></i></button><button class="cred" data-sheet="creditos" aria-label="Prompts de hoje"><span class="credtx">38/100</span> <i>+</i></button></header>
+<header class="appbar"><button class="ib burger" id="burger" aria-label="Abrir menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><b id="abT">Início</b><span class="sp"></span><button class="ib" data-search aria-label="Buscar">⌕</button><button class="ib" data-sheet="notif" aria-label="Notificações">🔔<i class="nd"></i></button><button class="cred" data-sheet="creditos" aria-label="Prompts de hoje"><span class="credtx">38/120</span> <i>+</i></button></header>
 
 <nav class="envbar" id="envbar" aria-label="Ambiente" hidden></nav>
 <!-- ===== INÍCIO ===== -->
 <section id="v-painel" class="view">
-<div class="hdr dsk"><p>Boa noite, <b>Dra. Marina</b></p><button class="s" data-go="processos">⌕ Buscar processo pelo número CNJ</button><button class="ib dib" data-sheet="notif" aria-label="Notificações">🔔<i class="nd"></i></button><button class="cred" data-sheet="creditos" aria-label="Prompts de hoje"><span class="credtx">38/100</span> <i>+</i></button><a class="av" href="#perfil" aria-label="Perfil"></a></div>
+<div class="hdr dsk"><p>Boa noite, <b>Dra. Marina</b></p><button class="s" data-go="processos">⌕ Buscar processo pelo número CNJ</button><button class="ib dib" data-sheet="notif" aria-label="Notificações">🔔<i class="nd"></i></button><button class="cred" data-sheet="creditos" aria-label="Prompts de hoje"><span class="credtx">38/120</span> <i>+</i></button><a class="av" href="#perfil" aria-label="Perfil"></a></div>
 <div class="mobhead"><div class="prof"><a class="ph" href="#perfil" aria-label="Perfil"><div></div></a><h3>Dra. Marina</h3><small id="planTag">OAB/BA · plano Básico</small></div>
 <div class="mstats"><a href="#pecas"><b><i></i><span class="kPecas">12</span></b><span>Peças</span></a><a href="#perfil"><b><i></i><span class="kPlan">Básico</span></b><span>Plano</span></a><button data-sheet="ritmo"><b><i></i><span class="kDias">35</span></b><span>Dias</span></button></div></div>
 <div id="setup"></div>
 <div class="g1">
 <div class="banner"><div class="img"></div><span class="pill">● Com IA · todos os planos</span><h2>Petição no seu padrão</h2><p>Envie o seu modelo, conte o caso e o Claude escreve a peça na sua estrutura, sem sair da plataforma.</p><a class="wbtn" href="#modelo">Começar agora</a>
-<div class="kpis"><a href="#perfil"><b class="credtx">38/100</b><span><i style="background:#5fa8ff"></i>prompts hoje</span><div class="u"><i id="kU" style="background:#5fa8ff"></i></div></a><a href="#pecas"><b class="kPecas">12</b><span><i style="background:#ff6b9a"></i>peças</span><div class="u"><i style="width:60%;background:#ff6b9a"></i></div></a><a href="#clientes"><b id="kRec">R$ 0</b><span><i style="background:#7fe3a0"></i>recebido</span><div class="u"><i style="width:72%;background:#7fe3a0"></i></div></a><a href="#prazos"><b id="kZ">4</b><span><i style="background:#ffb347"></i>prazos abertos</span><div class="u"><i style="width:40%;background:#ffb347"></i></div></a></div></div>
+<div class="kpis"><a href="#perfil"><b class="credtx">38/120</b><span><i style="background:#5fa8ff"></i>prompts hoje</span><div class="u"><i id="kU" style="background:#5fa8ff"></i></div></a><a href="#pecas"><b class="kPecas">12</b><span><i style="background:#ff6b9a"></i>peças</span><div class="u"><i style="width:60%;background:#ff6b9a"></i></div></a><a href="#clientes"><b id="kRec">R$ 0</b><span><i style="background:#7fe3a0"></i>recebido</span><div class="u"><i style="width:72%;background:#7fe3a0"></i></div></a><a href="#prazos"><b id="kZ">4</b><span><i style="background:#ffb347"></i>prazos abertos</span><div class="u"><i style="width:40%;background:#ffb347"></i></div></a></div></div>
 <div class="col"><div class="cd"><h4>Uso nesta semana</h4><small>prompts com IA por dia</small><div class="chart" id="chart"><svg></svg></div></div>
 <a class="cd prz" href="#prazos"><div><small>Próximo prazo</small><p class="big" id="npD">—</p><small id="npT">Nenhum prazo aberto</small><div style="margin-top:12px"><span class="btn p">Ver prazos</span></div></div><img src="img/redacao.webp" alt=""></a></div>
 </div>
@@ -1377,7 +1386,7 @@ while(d.getDay()%6===0||FER.includes(iso(d)))d.setDate(d.getDate()+1);return{fim
 
 const EXEMPLO=`EXCELENTÍSSIMO(A) SENHOR(A) JUIZ(A) DE DIREITO DO JUIZADO ESPECIAL CÍVEL DA COMARCA DE SALVADOR/BA\n\nCLIENTE, brasileiro, inscrito no CPF sob o nº [CPF], residente em [ENDEREÇO], vem propor a presente\n\nAÇÃO DE INDENIZAÇÃO POR DANOS MATERIAIS E MORAIS\n\nem face de [RÉ], pelos fatos e fundamentos a seguir.\n\nI – DA GRATUIDADE DA JUSTIÇA\nArt. 98 do CPC.\n\nII – DOS FATOS\nEm [DATA], o Autor adquiriu bilhete aéreo...\n\nIII – DO DIREITO\nIII.1 – Da responsabilidade objetiva (arts. 2º, 3º e 14 do CDC)\nIII.2 – Do dano moral\nIII.3 – Da inversão do ônus da prova\n\nIV – DOS PEDIDOS\na) a citação da Ré;\nb) danos materiais de R$ [VALOR];\nc) danos morais de R$ [VALOR].\n\nNestes termos, pede deferimento.\n[ADVOGADO] – OAB [Nº]`;
 /* ---------- estado salvo no navegador ---------- */
-const DEF=()=>({v:3,used:6,max:20,streak:35,plan:'basico',trial:2,reward:false,oab:{n:'12345',u:'BA'},
+const DEF=()=>({v:3,used:6,max:120,streak:35,plan:'basico',trial:2,reward:false,oab:{n:'12345',u:'BA'},
 tasks:[{id:'pet',t:'Gere 2 petições no seu modelo',n:0,goal:2,go:'modelo'},{id:'calc',t:'Faça um cálculo',n:0,goal:1,go:'calculos'},{id:'prz',t:'Cadastre ou importe um prazo',n:0,goal:1,go:'prazos'}],
 prazos:[{id:1,d:add(0),t:'Alegações finais',p:'0004567-33.2026.8.05.0001',ok:false},{id:2,d:add(1),t:'Contestação',p:'8001234-69.2025.8.05.0039',ok:false},{id:3,d:add(3),t:'Réplica',p:'0805678-22.2026.8.05.0080',ok:false},{id:4,d:add(-2),t:'Recurso inominado',p:'JEC · consumidor',ok:true}],
 processos:[{n:'8001234-69.2025.8.05.0039',t:'TJBA',src:'manual'}],
@@ -1387,12 +1396,12 @@ lastResc:null,claudeOn:false,modelos:[{id:21,nome:'Inicial consumidor do escrit�
 let GUEST=true,CONTA=null;
 let ST;try{ST=JSON.parse(localStorage.getItem('ld_app3'));if(!ST||ST.v!==3)ST=DEF()}catch(e){ST=DEF()}
 if(!ST.modelos)ST.modelos=DEF().modelos;
-ST.max=(ST.plan==='pro'?100:20)+(ST.reward?20:0);if(ST.used>ST.max)ST.used=Math.min(6,ST.max);
+ST.max=ST.plan==='pro'?500:120;if(ST.used>ST.max)ST.used=Math.min(6,ST.max);
 const save=()=>{try{localStorage.setItem(GUEST?'ld_app3':'ld_u_'+CONTA.uid,JSON.stringify(ST))}catch(e){}if(!GUEST&&typeof sync==='function')sync()};
 function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.k);toast.k=setTimeout(()=>e.hidden=true,2800)}
 function progress(id){const k=ST.tasks.find(x=>x.id===id);if(!k||k.n>=k.goal)return;k.n++;if(k.n>=k.goal)toast('Tarefa concluída: '+k.t);
-if(!ST.reward&&ST.tasks.every(x=>x.n>=x.goal)){ST.reward=true;ST.max=LIM();setTimeout(()=>toast('Você ganhou 20 prompts extras hoje'),1200)}save();renderAll()}
-const LIM=()=>GUEST?(ST.plan==='pro'?100:20)+(ST.reward?20:0):(CONTA?CONTA.lim:20);
+if(!ST.reward&&ST.tasks.every(x=>x.n>=x.goal)){ST.reward=true;ST.max=LIM();setTimeout(()=>toast('Tarefas de hoje concluídas'),1200)}save();renderAll()}
+const LIM=()=>GUEST?(ST.plan==='pro'?500:120):(CONTA?CONTA.lim:120);
 function usePrompt(){ST.max=LIM();ST.used=Math.min(ST.used+1,ST.max);save();renderAll()}
 
 /* ---------- plano Básico × PRO (2 usos de teste) ---------- */
@@ -1436,7 +1445,7 @@ $$('.kPecas').forEach(e=>e.textContent=ST.pecas.length);$$('.kDias').forEach(e=>
 const ab=ST.prazos.filter(p=>!p.ok);$('#kZ').textContent=ab.length;$$('.nd').forEach(e=>e.style.display=ab.some(p=>p.d<=add(1))?'':'none');
 const rec=ST.cli.reduce((s,c)=>s+(c.h/(c.p||1))*c.pg,0);$('#kRec').textContent=rec>=1000?'R$ '+(rec/1000).toFixed(1).replace('.',',')+'k':brl(rec);$('#nCli').textContent=ST.cli.length+' ativos';
 const nx=ab.filter(p=>p.d>=iso(HOJE)).sort((a,b)=>a.d<b.d?-1:1)[0];if(nx){$('#npD').textContent=brD(nx.d).slice(0,5);$('#npT').textContent=nx.t+' · '+nx.p}else{$('#npD').textContent='—';$('#npT').textContent='Nenhum prazo aberto'}
-const done=ST.tasks.filter(x=>x.n>=x.goal).length;$('#taskTx').textContent=ST.reward?'Tudo feito! Você ganhou 20 prompts extras hoje.':`${done} de ${ST.tasks.length} tarefas · ganhe 20 prompts extras`;$('#taskBar').style.width=done/ST.tasks.length*100+'%';
+const done=ST.tasks.filter(x=>x.n>=x.goal).length;$('#taskTx').textContent=ST.reward?'Tudo feito por hoje.':`${done} de ${ST.tasks.length} tarefas feitas`;$('#taskBar').style.width=done/ST.tasks.length*100+'%';
 $('#rdots').innerHTML=Array.from({length:5},(_,i)=>`<i class="${i===ST.streak%5?'on':''}"></i>`).join('')}
 let SEL=iso(HOJE);
 function renderPainel(){renderAll();
@@ -1666,7 +1675,7 @@ if(!shown)bubble('user',t,tags);if(boost)promptCard(it,p,tags);
 const meta={it,p,peca:PECAS.includes(it.k),titulo:(ATT.modelo?ATT.modelo.area+' · ':'')+t.replace(/^(escreva|faz|fa[cç]a|redija)[^:]*:?\s*/i,'').slice(0,48)};
 ATT={modelo:null,docs:[]};renderAtt();
 await ready;if(!sample){noClaude(p,'Seu prompt está pronto. Toque em “Abrir no meu Claude”: ele abre com o prompt pronto, é só enviar. Para receber a resposta aqui, conecte o seu Claude no Perfil.');return}
-if(ST.used>=ST.max){noClaude(p,`Você usou os ${ST.max} prompts com IA de hoje. Renova à meia-noite. Enquanto isso, abra no seu Claude${ST.plan==='pro'?'':', ou passe para o PRO e tenha 100 por dia'}.`,ST.plan!=='pro');return}
+if(ST.used>=ST.max){noClaude(p,`Você usou os ${ST.max} prompts com IA de hoje. Renova à meia-noite. Enquanto isso, abra no seu Claude${ST.plan==='pro'?'':', ou passe para o PRO e tenha 500 por dia'}.`,ST.plan!=='pro');return}
 HIST.push({role:'user',content:p});usePrompt();if(meta.peca)progress('pet');const m=bubble('assistant');
 const msgs=HIST.slice(-14).map(x=>({...x}));msgs[0]={role:'user',content:SIS[MODE]+'\n\n'+msgs[0].content};
 const r=await askClaude(msgs,x=>setTxt(m,x),MODE==='less'?{tools:toolsFor(m)}:{});
@@ -1928,8 +1937,8 @@ else{const t=$('#sbody h3')&&$('#sbody h3').textContent,p=ST.pecas.find(x=>x.t==
 
 /* ---------- perfil e plano ---------- */
 function renderPerfil(){renderAll();renderClaude();const isPro=ST.plan==='pro';
-$('#planCard').innerHTML=isPro?`<div class="mh"><h4>Plano PRO</h4><span class="tagr">ativo</span></div><p class="note" style="margin-top:4px">Você tem tudo: 100 prompts com IA por dia, cálculos oficiais, PJe-Calc, 23 peças e recursos e 12 skills extras.</p><div class="acts">${GUEST?'<button class="btn" id="toBas">Voltar ao Básico (simulação)</button>':''}</div>`:
-`<div class="mh"><h4>Plano Básico</h4><span class="tagr">${ST.trial} uso(s) de teste do PRO</span></div><p class="note" style="margin-top:4px">Geração com IA liberada: 20 prompts por dia, petição no seu modelo e o Assistente com o Claude. Os cálculos oficiais e o PJe-Calc você testa ${ST.trial} vez(es); gostou, paga só a diferença.</p><div class="upg"><div><small>Upgrade para o PRO</small><b>+ ${brl(DIF)}</b><span>pagamento único</span></div><button class="btn p" id="toPro">Fazer upgrade</button></div>`;
+$('#planCard').innerHTML=isPro?`<div class="mh"><h4>Plano PRO</h4><span class="tagr">ativo</span></div><p class="note" style="margin-top:4px">Você tem tudo: 500 prompts com IA por dia, cálculos oficiais, PJe-Calc, 23 peças e recursos e 12 skills extras.</p><div class="acts">${GUEST?'<button class="btn" id="toBas">Voltar ao Básico (simulação)</button>':''}</div>`:
+`<div class="mh"><h4>Plano Básico</h4><span class="tagr">${ST.trial} uso(s) de teste do PRO</span></div><p class="note" style="margin-top:4px">Geração com IA liberada: 120 prompts por dia, petição no seu modelo e o Assistente com o Claude. Os cálculos oficiais e o PJe-Calc você testa ${ST.trial} vez(es); gostou, paga só a diferença.</p><div class="upg"><div><small>Upgrade para o PRO</small><b>+ ${brl(DIF)}</b><span>pagamento único</span></div><button class="btn p" id="toPro">Fazer upgrade</button></div>`;
 if(isPro&&$('#toBas'))$('#toBas').onclick=()=>{ST.plan='basico';ST.max=LIM();ST.used=Math.min(ST.used,ST.max);save();renderPerfil()};else $('#toPro').onclick=()=>upsell('Plano PRO');
 $('#ubar').style.width=ST.used/ST.max*100+'%';$('#utx').textContent=`${ST.used} de ${ST.max} usados · renova à meia-noite`;$('#pDias').textContent=ST.streak+' dias';$('#pTasks').textContent=ST.tasks.filter(x=>x.n>=x.goal).length+'/3';$('#pNotif').textContent=ST.prazos.filter(p=>!p.ok&&p.d<=add(2)).length+' novas'}
 $('#reset').onclick=()=>{if(!GUEST&&!confirmaZerar())return;ST=GUEST?Object.assign(JSON.parse(JSON.stringify(BASE)),DEF(),{lemb:[],hide:[],procMov:{}}):ZERO();save();SEL=iso(HOJE);MODELO={nome:'',t:''};ATT={modelo:null,docs:[]};HIST=[];$('#col').innerHTML='';renderPerfil();toast('Demonstração reiniciada')};
@@ -1938,12 +1947,12 @@ $('#reset').onclick=()=>{if(!GUEST&&!confirmaZerar())return;ST=GUEST?Object.assi
 function openSheet(k,arg){const b=$('#sbody');let h='';
 if(k==='html'){h=arg}
 else if(k==='ritmo'){const cells=Array.from({length:35},(_,i)=>{const d=new Date(HOJE);d.setDate(d.getDate()-34+i);return `<span class="u ${i===34?'t':''}">${d.getDate()}</span>`}).join('');h=`<h3>Mantenha o ritmo!</h3><p>Cada dia em que você usa a plataforma conta para a sequência.</p><p class="bigst">${ST.streak} dias</p><div class="cal">${cells}</div><p>Hoje já está registrado. Volte amanhã para chegar a ${ST.streak+1}.</p>`}
-else if(k==='tarefas'){h=`<h3>Tarefas de hoje</h3><p>Complete as três e ganhe 20 prompts extras.${ST.reward?' Recompensa recebida.':''}</p>`+ST.tasks.map(x=>`<div class="tk ${x.n>=x.goal?'ok':''}"><div><b>${x.n>=x.goal?'✓ ':''}${esc(x.t)}</b><small>${x.n} de ${x.goal}</small></div>${x.n>=x.goal?'<small>feito</small>':`<a class="sm p" href="#${x.go}">Fazer agora</a>`}<div class="tbar"><i style="width:${x.n/x.goal*100}%"></i></div></div>`).join('')}
-else if(k==='notif'){const up=ST.prazos.filter(p=>!p.ok&&p.d<=add(2)).sort((a,b)=>a.d<b.d?-1:1);h='<h3>Notificações</h3>'+(up.map(p=>`<a class="ntf" href="#prazos">⏱ ${esc(p.t)} ${p.d<iso(HOJE)?'está atrasado':'vence '+(p.d===iso(HOJE)?'hoje':fmt(p.d))}<small>${esc(p.p)}</small></a>`).join('')||'<p>Nenhum prazo nos próximos dois dias.</p>')+(ST.reward?'<div class="ntf">🎁 Você ganhou 20 prompts extras<small>tarefas do dia concluídas</small></div>':'<a class="ntf" href="#painel">✓ Faltam tarefas para ganhar 20 prompts extras<small>veja "Complete as tarefas" no Início</small></a>')}
+else if(k==='tarefas'){h=`<h3>Tarefas de hoje</h3><p>Três passos para tirar o máximo da plataforma.${ST.reward?' Tudo feito.':''}</p>`+ST.tasks.map(x=>`<div class="tk ${x.n>=x.goal?'ok':''}"><div><b>${x.n>=x.goal?'✓ ':''}${esc(x.t)}</b><small>${x.n} de ${x.goal}</small></div>${x.n>=x.goal?'<small>feito</small>':`<a class="sm p" href="#${x.go}">Fazer agora</a>`}<div class="tbar"><i style="width:${x.n/x.goal*100}%"></i></div></div>`).join('')}
+else if(k==='notif'){const up=ST.prazos.filter(p=>!p.ok&&p.d<=add(2)).sort((a,b)=>a.d<b.d?-1:1);h='<h3>Notificações</h3>'+(up.map(p=>`<a class="ntf" href="#prazos">⏱ ${esc(p.t)} ${p.d<iso(HOJE)?'está atrasado':'vence '+(p.d===iso(HOJE)?'hoje':fmt(p.d))}<small>${esc(p.p)}</small></a>`).join('')||'<p>Nenhum prazo nos próximos dois dias.</p>')+(ST.reward?'<div class="ntf">✓ Tarefas do dia concluídas<small>bom trabalho</small></div>':'<a class="ntf" href="#painel">✓ Faltam tarefas de hoje<small>veja "Complete as tarefas" no Início</small></a>')}
 else if(k==='creditos'){h=`<h3>Prompts com IA hoje</h3><p>Renova à meia-noite.</p><p class="bigst">${ST.used}<small style="font-size:18px;color:#8a7f7b"> / ${ST.max}</small></p><div class="ubar"><i style="width:${ST.used/ST.max*100}%"></i></div><p>${ST.reward?'Inclui 20 extras das tarefas de hoje.':'Complete as tarefas do dia para ganhar 20 extras.'}</p><div class="acts"><button class="btn p" data-sheet="tarefas">Ver tarefas</button></div>`}
 else if(k==='peca'){const p=ST.pecas.find(x=>x.id===arg);if(!p)return;h=`<h3>${esc(p.t)}</h3><p>${esc(p.a)} · ${brD(p.d)} · ${esc(p.st)}</p><div class="paper" style="max-height:46vh">${esc(p.txt)}</div><div class="acts"><button class="btn p" id="shCp">Copiar</button><button class="btn" id="shNew">Nova peça a partir desta</button><button class="btn" id="shMod">Salvar como modelo</button><button class="btn" id="shChat">Refinar com o Assistente</button><button class="btn" id="shDel">Excluir</button></div>`}
 else if(k==='msg'){h=`<h3>${esc(arg.t)}</h3><p>Revise antes de enviar.</p><textarea class="in" id="smsg" style="min-height:150px">${esc(arg.msg)}</textarea><div class="acts"><a class="btn p" id="wa" target="_blank" rel="noopener">Abrir no WhatsApp</a><button class="btn" id="shCp">Copiar</button></div><p class="note">O WhatsApp abre com a mensagem pronta; você confere e envia.</p>`}
-else if(k==='upsell'){h=`<h3>${esc(arg||'Recurso PRO')} é do plano PRO</h3><p>${ST.trial>0?'Leve o PRO':'Você já usou os seus 2 testes. Gostou? Leve o PRO'} pagando só a diferença.</p><div class="upg big"><div><small>Do Básico para o PRO</small><b>+ ${brl(DIF)}</b><span>pagamento único · acesso imediato</span></div></div><ul class="kl2"><li>100 prompts com IA por dia (o Básico tem 20)</li><li>Cálculos com índices oficiais e PJe-Calc</li><li>23 peças e recursos: contestação a REsp</li><li>12 skills extras + packs de atendimento e OAB</li></ul><div class="acts"><button class="btn p" id="doUp">Quero o PRO por + ${brl(DIF)}</button><button class="btn" id="noUp">Agora não</button></div><p class="note">Abre o pagamento seguro da Wiapy. Depois de pago, o PRO é liberado no seu login.</p>`}
+else if(k==='upsell'){h=`<h3>${esc(arg||'Recurso PRO')} é do plano PRO</h3><p>${ST.trial>0?'Leve o PRO':'Você já usou os seus 2 testes. Gostou? Leve o PRO'} pagando só a diferença.</p><div class="upg big"><div><small>Do Básico para o PRO</small><b>+ ${brl(DIF)}</b><span>pagamento único · acesso imediato</span></div></div><ul class="kl2"><li>500 prompts com IA por dia (o Básico tem 120)</li><li>Cálculos com índices oficiais e PJe-Calc</li><li>23 peças e recursos: contestação a REsp</li><li>12 skills extras + packs de atendimento e OAB</li></ul><div class="acts"><button class="btn p" id="doUp">Quero o PRO por + ${brl(DIF)}</button><button class="btn" id="noUp">Agora não</button></div><p class="note">Abre o pagamento seguro da Wiapy. Depois de pago, o PRO é liberado no seu login.</p>`}
 if(k==='skillTxt'){h=`<h3>${esc(arg.pasta)}</h3><p>Se o download não começar, crie no seu computador a pasta <b>${esc(arg.pasta)}</b>, salve cada arquivo abaixo dentro dela e compacte a pasta em .zip.</p>`+Object.entries(arg.arquivos).map(([n,c],i)=>`<div class="mh"><b>${esc(n)}</b><button class="sm" data-cpf="${i}">Copiar</button></div><pre class="skmd">${esc(c)}</pre>`).join('')}
 if(k==='preencher'){const m=ST.modelos.find(x=>x.id===arg);if(!m)return;const vs=analisa(m.t).vars;h=`<h3>Preencher “${esc(m.nome)}”</h3><p>Sem IA e sem custo: troque cada campo e a peça sai na mesma estrutura.</p>${vs.length?`<div class="pvars">${vs.map((v,i)=>`<label>${esc(v.slice(1,-1))}<input class="in" data-pv="${i}" placeholder="${esc(v)}"></label>`).join('')}</div>`:'<p class="note err">Este modelo não tem campos entre colchetes, como [NOME] ou [DATA]. Edite o modelo e marque o que muda.</p>'}<div class="paper" id="pvOut" style="max-height:34vh"></div><div class="acts"><button class="btn p" id="pvSave">Salvar em Minhas peças</button><button class="btn" id="pvCp">Copiar</button></div>`}
 b.innerHTML=h;$('#sheet').hidden=false;
@@ -2703,7 +2712,7 @@ let SB=null;
 function NOME(){return GUEST?'Dra. Marina':((ST.esc&&ST.esc.adv)||(CONTA&&CONTA.nome?CONTA.nome.split(/\s+/)[0]:''))}
 const BASE=JSON.parse(JSON.stringify(ST));
 function ZERO(){const z=JSON.parse(JSON.stringify(BASE));
-['aud','rotina','cxUrl','cxOn','lastDjen','setupHide'].forEach(k=>delete z[k]);
+['aud','rotina','cxUrl','cxOn','lastDjen','setupHide','onb','reward'].forEach(k=>delete z[k]);
 return Object.assign(z,{v:3,used:0,streak:0,plan:'basico',trial:2,reward:false,oab:{n:'',u:''},tasks:DEF().tasks,prazos:[],processos:[],pecas:[],cli:[],cliUpd:{},procMov:{},lemb:[],hide:[],favArts:[],skills:[],skSteps:[],fluxo:{},modelos:[],esc:{},lastResc:null,claudeOn:false})}
 function confirmaZerar(){return confirm('Apagar todos os seus prazos, clientes, peças e modelos desta conta? Isso não pode ser desfeito.')}
 
@@ -2711,7 +2720,7 @@ function confirmaZerar(){return confirm('Apagar todos os seus prazos, clientes, 
 async function sbInit(){if(SB)return SB;if(!window.supabase){try{await loadScript('/js/supabase.js')}catch(e){}}
 if(!window.supabase){try{await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js')}catch(e){}}
 if(!window.supabase)return null;SB=window.supabase.createClient(SUPA_URL,SUPA_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'ld-auth'}});return SB}
-const limDe=c=>(c.plano==='pro'||(c.turbinas||[]).includes('A'))?100:(/b[áa]sico/i.test(c.produto||'')?20:40);
+const limDe=c=>(c.plano==='pro'||(c.turbinas||[]).includes('A'))?500:120;
 async function lerConta(user){const {data:c,error}=await SB.from('compradores').select('nome,plano,turbinas,status,produto').maybeSingle();
 if(error||!c||c.status!=='ativo')return null;const turb=(c.turbinas||[]).slice();
 return{uid:user.id,email:user.email,nome:c.nome||'',plano:c.plano,turb,pro:c.plano==='pro'||turb.length===3,lim:limDe(c),produto:c.produto||''}}
@@ -2724,7 +2733,7 @@ try{const {data}=await SB.from('estado_app').select('dados').eq('user_id',c.uid)
 if(!dados){try{dados=JSON.parse(localStorage.getItem('ld_u_'+c.uid))}catch(e){}}
 GUEST=false;ST=Object.assign(ZERO(),dados&&dados.v===3?dados:{});HIST=[];DJ=[];$('#col').innerHTML='';aplicaPlano();ST.used=Math.min(await usoHoje(),ST.max);
 document.body.classList.add('logado');contaUI();save();renderAll();
-if(!VIEWS.includes(location.hash.slice(1)))location.hash='painel';else route();return null}
+if(!VIEWS.includes(location.hash.slice(1)))location.hash='painel';else route();setTimeout(onboarding,300);return null}
 async function sair(){try{await enviarJa()}catch(e){}if(SB)await SB.auth.signOut();GUEST=true;CONTA=null;
 try{ST=JSON.parse(localStorage.getItem('ld_app3'));if(!ST||ST.v!==3)ST=DEF()}catch(e){ST=DEF()}
 HIST=[];DJ=[];$('#col').innerHTML='';document.body.classList.remove('logado');contaUI();renderAll();location.hash='';toast('Você saiu da conta')}
@@ -2763,8 +2772,8 @@ document.body.insertAdjacentHTML('beforeend',`
 <div class="ov" id="pw" hidden><div class="ovb pwb" role="dialog" aria-modal="true" aria-labelledby="pwT"><button class="ovx" data-ovx aria-label="Fechar">×</button>
 <span class="ovk">você está na demonstração</span><h3 id="pwT">Adquira para ter acesso</h3>
 <p class="ovp">Para gerar peças e prompts, salvar prazos, clientes e modelos, escolha um plano. Pagamento único e acesso imediato.</p>
-<div class="pwg"><button class="pwc" data-ckk="" data-ckv="37.9"><span class="pwt">Plano Básico</span><b>R$ 37,90</b><ul><li>Guia em PDF + plataforma completa</li><li>20 prompts com IA por dia</li><li>184 petições, prazos, clientes e skills</li></ul><span class="pwbtn">Quero o Básico</span></button>
-<button class="pwc pro" data-ckk="ABC" data-ckv="55.9"><span class="pwt">Plano PRO · mais vendido</span><b>R$ 55,90</b><ul><li>Tudo do Básico</li><li>100 prompts com IA por dia</li><li>Cálculos oficiais e PJe-Calc</li><li>23 peças e recursos + 12 skills extras</li></ul><span class="pwbtn">Quero o PRO</span></button></div>
+<div class="pwg"><button class="pwc" data-ckk="" data-ckv="37.9"><span class="pwt">Plano Básico</span><b>R$ 37,90</b><ul><li>Guia em PDF + plataforma completa</li><li>120 prompts com IA por dia</li><li>184 petições, prazos, clientes e skills</li></ul><span class="pwbtn">Quero o Básico</span></button>
+<button class="pwc pro" data-ckk="ABC" data-ckv="55.9"><span class="pwt">Plano PRO · mais vendido</span><b>R$ 55,90</b><ul><li>Tudo do Básico</li><li>500 prompts com IA por dia</li><li>Cálculos oficiais e PJe-Calc</li><li>23 peças e recursos + 12 skills extras</li></ul><span class="pwbtn">Quero o PRO</span></button></div>
 <p class="ovl">Já comprou? <a href="#entrar" data-login>Entrar com a sua conta</a></p></div></div>
 <div class="ov" id="lg" hidden><div class="ovb lgb" role="dialog" aria-modal="true" aria-labelledby="lgT"><button class="ovx" data-ovx aria-label="Fechar">×</button>
 <img src="img/logo.webp" alt="" class="lglogo"><h3 id="lgT">Área do assinante</h3>
@@ -2778,7 +2787,7 @@ document.body.insertAdjacentHTML('beforeend',`
 <p class="ovl">Ainda não comprou? <a href="#" data-pw>Ver os planos</a></p></div></div>
 <div class="demobar" id="demoBar" hidden><span>Você está vendo a <b>demonstração</b></span><button type="button" data-pw>Adquirir</button><button type="button" data-login class="g">Entrar</button></div>`);
 const ovAbre=id=>{$$('.ov').forEach(o=>o.hidden=o.id!==id);document.body.classList.add('ovon')};
-const ovFecha=()=>{$$('.ov').forEach(o=>o.hidden=true);document.body.classList.remove('ovon');if(location.hash==='#entrar')history.replaceState(null,'',location.pathname+location.search+(document.body.classList.contains('inapp')?'#painel':''))};
+const ovFecha=()=>{$$('.ov').forEach(o=>o.hidden=true);document.body.classList.remove('ovon');if(location.hash==='#entrar'||location.hash==='#primeiro-acesso')history.replaceState(null,'',location.pathname+location.search+(document.body.classList.contains('inapp')?'#painel':''))};
 function paywall(){ovAbre('pw')}
 let LT='in';
 function lgModo(m){LT=m;$$('[data-lt]').forEach(b=>b.classList.toggle('on',b.dataset.lt===m));
@@ -2786,16 +2795,16 @@ $$('#lgF [data-only]').forEach(l=>l.hidden=!l.dataset.only.split(' ').includes(m
 $('#lgTx').textContent={in:'Entre com o e-mail e a senha da sua conta.',novo:'Comprou agora? Informe o e-mail usado no pagamento e crie a sua senha (mínimo de 8 caracteres).',esq:'Confirme o e-mail e o CPF usados na compra e escolha uma senha nova.'}[m];
 $('#lgOk').textContent={in:'Entrar',novo:'Criar minha senha e entrar',esq:'Salvar senha nova e entrar'}[m];
 $('#lgS').autocomplete=m==='in'?'current-password':'new-password';$('#lgM').textContent=''}
-async function login(){sbInit();if(!SB){await sbInit()}lgModo(LT);ovAbre('lg');setTimeout(()=>$('#lgE').focus(),50)}
+async function login(modo){sbInit();if(!SB){await sbInit()}if(modo)LT=modo;lgModo(LT);const em=new URLSearchParams(location.search).get('email');if(em&&!$('#lgE').value)$('#lgE').value=em;ovAbre('lg');setTimeout(()=>$('#lgE').focus(),50)}
 $$('[data-lt]').forEach(b=>b.onclick=()=>lgModo(b.dataset.lt));
 document.addEventListener('click',e=>{const t=e.target;
-if(t.closest('[data-ovx]')||t.classList.contains('ov')){ovFecha();return}
+if(t.closest('[data-ovx]')||(t.classList.contains('ov')&&t.id!=='ob')){ovFecha();return}
 const k=t.closest('[data-ckk]');if(k){e.preventDefault();ckIr(k.dataset.ckk,+k.dataset.ckv);return}
 if(t.closest('[data-login]')){e.preventDefault();if(!GUEST){ovFecha();location.hash='painel';return}login();return}
 if(t.closest('[data-pw]')){e.preventDefault();paywall();return}
 if(t.closest('[data-sair]')){e.preventDefault();sair();return}
 const g=t.closest('[data-baixar]');if(g){e.preventDefault();baixar(g.dataset.baixar)}});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('ovon'))ovFecha()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('ovon')&&$('#ob').hidden)ovFecha()});
 $('#lgF').onsubmit=async e=>{e.preventDefault();const m=$('#lgM'),b=$('#lgOk');const email=$('#lgE').value.trim().toLowerCase(),s1=$('#lgS').value,s2=$('#lgS2').value,cpf=$('#lgC').value.trim();
 m.className='lgmsg';if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){m.textContent='Informe um e-mail válido.';return}
 if(s1.length<8){m.textContent='A senha precisa ter pelo menos 8 caracteres.';return}
@@ -2811,6 +2820,36 @@ const err=await entrar(data.session);b.disabled=false;if(err){m.className='lgmsg
 $('#lgS').value=$('#lgS2').value=$('#lgC').value='';ovFecha();toast(LT==='in'?'Bem-vindo(a) de volta':'Conta criada. Tudo o que você fizer fica salvo nela.')}
 catch(x){m.className='lgmsg';m.textContent='Falha de conexão. Tente de novo.';b.disabled=false}};
 
+
+/* ---------- primeiro acesso: questionário rápido (nome, OAB e conector) ---------- */
+document.body.insertAdjacentHTML('beforeend',`<div class="ov" id="ob" hidden><div class="ovb lgb obb" role="dialog" aria-modal="true" aria-labelledby="obT">
+<div class="obdots"><i class="on"></i><i></i><i></i></div>
+<section data-obs="1"><span class="ovk">bem-vindo(a) à Less</span><h3 id="obT">Como você se chama?</h3><p class="ovp">Seu nome aparece na saudação e na assinatura das peças e mensagens.</p>
+<label class="oblab">Nome completo<input class="in" id="obNome" autocomplete="name"></label><p class="lgmsg" id="obM1"></p>
+<button class="btn p lgok" data-obn="2">Continuar</button></section>
+<section data-obs="2" hidden><span class="ovk">prazos automáticos</span><h3>Você é advogado(a)?</h3><p class="ovp">Com a sua OAB, a plataforma busca as intimações publicadas no DJEN e monta a sua agenda de prazos.</p>
+<div class="obopt"><button type="button" data-adv="1" class="on">Sim, sou advogado(a)</button><button type="button" data-adv="0">Não sou</button></div>
+<div id="obOab"><div class="obrow"><label class="oblab">Nº da OAB<input class="in" id="obN" inputmode="numeric" autocomplete="off"></label><label class="oblab">UF<select class="in" id="obU">${['AC', 'AL', 'AM', 'AP', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MG', 'MS', 'MT', 'PA', 'PB', 'PE', 'PI', 'PR', 'RJ', 'RN', 'RO', 'RR', 'RS', 'SC', 'SE', 'SP', 'TO'].map(u=>`<option${u==='BA'?' selected':''}>${u}</option>`).join('')}</select></label></div>
+<label class="obck"><input type="checkbox" id="obBusca" checked> Buscar os meus prazos agora</label></div><p class="lgmsg" id="obM2"></p>
+<button class="btn p lgok" data-obn="3">Continuar</button><button class="obvolta" data-obn="1">← voltar</button></section>
+<section data-obs="3" hidden><span class="ovk">conector less</span><h3>Conectar ao seu Claude?</h3><p class="ovp">Com o conector, o Claude lê os seus prazos, modelos e cálculos da Less direto na conversa. Você pode fazer isso agora ou depois, em Perfil → Conector.</p>
+<button class="btn p lgok" data-obfim="cx">Conectar agora</button><button class="btn lgok obsec" data-obfim="depois">Deixar para depois</button><button class="obvolta" data-obn="2">← voltar</button></section></div></div>`);
+let OBADV=true;
+function obPasso(n){$$('#ob [data-obs]').forEach(x=>x.hidden=x.dataset.obs!=String(n));$$('#ob .obdots i').forEach((d,i)=>d.classList.toggle('on',i<n))}
+function onboarding(){if(GUEST||(ST.onb&&ST.onb.ok))return;$('#obNome').value=(ST.esc&&ST.esc.adv)||(CONTA&&CONTA.nome)||'';if(ST.oab&&ST.oab.n){$('#obN').value=ST.oab.n;$('#obU').value=ST.oab.u||'BA'}obPasso(1);ovAbre('ob');setTimeout(()=>$('#obNome').focus(),60)}
+$$('[data-adv]').forEach(b=>b.onclick=()=>{OBADV=b.dataset.adv==='1';$$('[data-adv]').forEach(x=>x.classList.toggle('on',x===b));$('#obOab').hidden=!OBADV});
+$$('[data-obn]').forEach(b=>b.onclick=()=>{const n=+b.dataset.obn;
+if(n===2&&$('#obNome').value.trim().split(/\s+/).length<2){$('#obM1').textContent='Escreva o nome completo (nome e sobrenome).';return}
+if(n===3&&OBADV&&$('#obN').value.trim()&&!/^\d{2,7}[A-Za-z]?$/.test($('#obN').value.trim())){$('#obM2').textContent='Confira o número da OAB (só números, com a letra se houver).';return}
+$('#obM1').textContent=$('#obM2').textContent='';obPasso(n)});
+$$('[data-obfim]').forEach(b=>b.onclick=()=>{const nome=$('#obNome').value.trim().replace(/\s+/g,' '),oab=OBADV?$('#obN').value.trim():'',uf=$('#obU').value;
+ST.esc=Object.assign({},ST.esc||{},{adv:nome},oab?{oab,uf}:{});if(oab)ST.oab={n:oab,u:uf};
+ST.onb={ok:1,adv:OBADV,cx:b.dataset.obfim==='cx',em:iso(HOJE)};save();renderAll();contaUI();ovFecha();
+const busca=oab&&$('#obBusca').checked;
+if(b.dataset.obfim==='cx'){location.hash='conector';if(busca)toast('Depois do conector, abra Prazos para buscar as suas intimações')}
+else if(busca){location.hash='prazos';setTimeout(()=>{$('#oabN').value=oab;$('#oabU').value=uf;$('#djGo').click()},400)}
+else{location.hash='painel';route()}
+toast('Tudo pronto, '+nome.split(' ')[0]+'!')});
 /* ---------- partes da tela que mudam entre visitante e comprador ---------- */
 function contaUI(){const logado=!GUEST;
 if(contaUI.ult!==logado){contaUI.ult=logado;const ec=$('#escCard');if(ec)ec.remove();if(typeof mountEsc==='function'&&!$('#v-perfil').hidden)mountEsc()}
@@ -2819,7 +2858,7 @@ const rs=$('#reset');if(rs)rs.textContent=logado?'🗑 Apagar meus dados':'↺ R
 let box=$('#contaBox');if(!box&&rs){rs.insertAdjacentHTML('beforebegin','<span id="contaBox"></span>');box=$('#contaBox')}
 if(box)box.innerHTML=logado?`<button type="button" data-baixar="Claude_no_Direito.pdf">📘 Baixar o guia em PDF</button>${CONTA.pro||CONTA.turb.includes('C')?'<button type="button" data-baixar="pro/Pack_Atendimento_WhatsApp.pdf">📦 Pack Atendimento e WhatsApp</button><button type="button" data-baixar="pro/Pack_OAB_Concursos.pdf">📦 Pack OAB e Concursos</button>':''}<button type="button" data-sair>⎋ Sair da conta <small>${esc(CONTA.email)}</small></button><span class="syncst" id="syncSt">✓ salvo na sua conta</span>`:'<button type="button" data-login>🔑 Entrar na minha conta</button><button type="button" data-pw>★ Adquirir a plataforma</button>';
 $$('.tnav a[href="#painel"],.tnav a[href="#entrar"]').forEach(a=>{a.textContent=logado?'Minha área':'Entrar';a.setAttribute('href',logado?'#painel':'#entrar');if(!logado)a.setAttribute('data-login','');else a.removeAttribute('data-login')})}
-addEventListener('hashchange',()=>{if(location.hash==='#entrar'){if(GUEST)login();else location.hash='painel'}contaUI()});
+addEventListener('hashchange',()=>{const h=location.hash;if(h==='#entrar'||h==='#primeiro-acesso'){if(GUEST)login(h==='#primeiro-acesso'?'novo':null);else location.hash='painel'}contaUI()});
 
 /* ---------- visitante: navega por tudo; para usar, aparece o aviso de compra ---------- */
 const LIVRE='[data-r],[data-sheet],[data-sk],[data-zv],[data-m],[data-d],[data-exd],[data-ba],[data-bt],[data-aut],[data-ml],[data-muf],[data-nt],[data-pa],[data-mpl],[data-pf],[data-zf],[data-cf],[data-ct],[data-cx],[data-peca],[data-fx],[data-grp],#sx,#sbg,#burger,#dbg,.rsearch,#reset,summary,label,[data-login],[data-pw],[data-ckk],[data-ovx],.demobar *';
@@ -2839,9 +2878,10 @@ $$('.plano.pro .bk').forEach(b=>{b.setAttribute('href',ckUrl('ABC'));b.dataset.c
 
 /* ---------- ao abrir: já logado? ---------- */
 contaUI();setTimeout(contaUI,60);addEventListener('hashchange',()=>setTimeout(contaUI,0));
-(async()=>{const s0=localStorage.getItem('ld-auth');if(!s0){if(location.hash==='#entrar')login();return}
+const ABRE=()=>{if(location.hash==='#primeiro-acesso')login('novo');else if(location.hash==='#entrar')login()};
+(async()=>{const s0=localStorage.getItem('ld-auth');if(!s0){ABRE();return}
 await sbInit();if(!SB)return;const {data:{session}}=await SB.auth.getSession();
-if(session){const err=await entrar(session);if(err)toast(err)}else if(location.hash==='#entrar')login()})();
+if(session){const err=await entrar(session);if(err)toast(err)}else ABRE()})();
 
 route();
 }

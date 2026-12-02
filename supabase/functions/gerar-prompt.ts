@@ -2,7 +2,7 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { admin, cors, json } from "./_shared.ts";
 
 // Gerador universal: transforma o pedido do usuário em um prompt completo usando o Gemini.
-const LIMITE_BASICO = 20, LIMITE_COMPLETO = 40, LIMITE_PRO = 100;
+const LIMITE_BASE = 120, LIMITE_PRO = 500;
 
 const SISTEMA = `Você é um engenheiro de prompts especializado em trabalho jurídico no Brasil.
 Sua tarefa é ESCREVER UM PROMPT (não executar a tarefa) que o usuário vai colar no Claude.
@@ -26,9 +26,9 @@ Deno.serve(async (req) => {
 
   const { data: c } = await sb.from("compradores").select("status, plano, turbinas, produto").eq("email", user.email.toLowerCase()).maybeSingle();
   if (!c || c.status !== "ativo") return json({ erro: "Seu acesso não está ativo." }, 403);
-  // PRO ou turbina A: 100/dia. Plano Básico (Wiapy): 20/dia. Compradores antigos (Completo, Kiwify): 40/dia.
+  // Todos os assinantes: 120 prompts/dia. PRO ou turbina de IA: 500/dia.
   const comIA = c.plano === "pro" || (Array.isArray(c.turbinas) && c.turbinas.includes("A"));
-  const LIMITE_DIA = comIA ? LIMITE_PRO : (/b[áa]sico/i.test(String(c.produto ?? "")) ? LIMITE_BASICO : LIMITE_COMPLETO);
+  const LIMITE_DIA = comIA ? LIMITE_PRO : LIMITE_BASE;
 
   const desde = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
   const { count } = await sb.from("uso_gerador").select("id", { count: "exact", head: true })
